@@ -1,0 +1,25 @@
+[package]
+name = "ilha-ui"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust GPU-rendered Dynamic Island UI built with anomalyco/rune for Ilha"
+license = "MIT"
+
+[lib]
+name = "ilha_ui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ilha-ui-demo"
+path = "src/bin/demo.rs"
+
+[dependencies]
+ilha-core = { path = "../ilha-core" }
+rune = { path = "../../vendor/rune/crates/rune" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+] }
