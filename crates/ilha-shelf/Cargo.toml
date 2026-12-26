@@ -1,0 +1,20 @@
+[package]
+name = "ilha-shelf"
+version = "0.1.0"
+edition = "2021"
+description = "NotchNook-inspired temporary drag-and-drop file shelf with pinning, path copy for AI agents, one-click zip bundling, and Win32 CF_HDROP clipboard output for Ilha"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_UI_Shell",
+] }
