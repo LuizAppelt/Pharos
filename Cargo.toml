@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = []
+members = [
+    "crates/ilha-core",
+]
 exclude = ["vendor"]
 
 [profile.dev]
