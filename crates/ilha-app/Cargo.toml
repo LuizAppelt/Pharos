@@ -1,0 +1,21 @@
+[package]
+name = "ilha-app"
+version = "0.1.0"
+edition = "2024"
+description = "Pharos — Pure-Rust + Rune modular Windows Dynamic Island for AI agents and developer workflows"
+license = "MIT"
+
+[[bin]]
+name = "pharos"
+path = "src/main.rs"
+
+[dependencies]
+ilha-core = { path = "../ilha-core" }
+ilha-agents = { path = "../ilha-agents" }
+ilha-github = { path = "../ilha-github" }
+ilha-clipboard = { path = "../ilha-clipboard" }
+ilha-shelf = { path = "../ilha-shelf" }
+ilha-media = { path = "../ilha-media" }
+ilha-capture = { path = "../ilha-capture" }
+ilha-ui = { path = "../ilha-ui" }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
