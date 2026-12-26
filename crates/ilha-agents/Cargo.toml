@@ -1,0 +1,25 @@
+[package]
+name = "ilha-agents"
+version = "0.1.0"
+edition = "2021"
+description = "Multi-agent local hook/IPC monitor, interactive permission gate, transcript token/cost analyzer, Win32 window jumper, and ilha-hook CLI for Ilha."
+
+[lib]
+name = "ilha_agents"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ilha-hook"
+path = "src/bin/ilha_hook.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+] }
