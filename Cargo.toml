@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = []
+exclude = ["vendor"]
+
+[profile.dev]
+debug = "line-tables-only"
+codegen-units = 32
+
+[profile.dev.package."*"]
+debug = false
+codegen-units = 16
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = "symbols"
