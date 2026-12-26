@@ -1,0 +1,36 @@
+[package]
+name = "ilha-capture"
+version = "0.1.0"
+edition = "2024"
+description = "Screen freeze, region & clean window capture, markup annotation engine, native Windows OCR, and region GIF recorder for Ilha"
+license = "MIT"
+
+[dependencies]
+gif = "0.14"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics",
+    "Graphics_Imaging",
+    "Media",
+    "Media_Ocr",
+    "Security",
+    "Security_Cryptography",
+    "Storage",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+]
