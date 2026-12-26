@@ -1,0 +1,22 @@
+[package]
+name = "ilha-media"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust Windows SMTC / Spotify controller, LRCLIB time-synced .lrc engine, vibrant album accent color extractor, and pt-BR lyric translator for Ilha"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "webp"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+ureq = { version = "2.10", features = ["json"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_Com",
+] }
