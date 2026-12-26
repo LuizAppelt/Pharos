@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/ilha-core",
+    "crates/ilha-agents",
 ]
 exclude = ["vendor"]
 
