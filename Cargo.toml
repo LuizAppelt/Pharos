@@ -4,6 +4,7 @@ members = [
     "crates/ilha-core",
     "crates/ilha-agents",
     "crates/ilha-github",
+    "crates/ilha-clipboard",
 ]
 exclude = ["vendor"]
 
