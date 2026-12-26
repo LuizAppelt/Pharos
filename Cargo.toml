@@ -9,6 +9,7 @@ members = [
     "crates/ilha-media",
     "crates/ilha-capture",
     "crates/ilha-ui",
+    "crates/ilha-app",
 ]
 exclude = ["vendor"]
 
